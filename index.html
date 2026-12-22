@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MRP Planning Intelligence: a material planning and procurement decision-support project by Rutwik Satish.">
+<title>MRP Planning Intelligence | Rutwik Satish</title>
+<style>
+:root{--bg:#0b1220;--surface:#111c2d;--line:#2b3d53;--text:#edf3fa;--muted:#adbed0;--accent:#64e5cd;--blue:#93c5fd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 system-ui,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);padding:21px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-weight:750;letter-spacing:.02em}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{color:var(--muted);text-decoration:none;font-size:.88rem}
+.hero{padding:76px 0 54px;background:radial-gradient(ellipse at 90% 0%,#173b4b 0%,transparent 60%)}
+.kicker{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.06;letter-spacing:-.05em;margin:14px 0 20px;max-width:850px}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 16px}
+h3{font-size:1.07rem;margin:0 0 8px}p{margin:0 0 14px;color:var(--muted)}.lead{font-size:1.12rem;max-width:740px}
+.button{display:inline-block;background:var(--accent);color:#08201e;font-weight:750;text-decoration:none;padding:12px 20px;border-radius:7px;margin-top:12px}
+.button:hover{background:#a0f4e5}a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.metric,.panel,.step,.method{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:21px}
+.metric strong{display:block;font-size:2rem;line-height:1.2;color:var(--accent)}.metric span{font-size:.9rem;color:var(--muted)}
+section{padding:46px 0;border-bottom:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{position:relative;padding:19px}.step h3{color:var(--blue)}.step p,.method p{font-size:.9rem;margin:0}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.method{padding:18px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.94rem}th,td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--blue)}td{color:var(--muted)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}.tag{display:inline-block;color:var(--blue);border:1px solid var(--line);border-radius:6px;font-size:.8rem;padding:4px 9px;margin:3px 3px 3px 0}
+.note{border-left:3px solid var(--accent);padding:14px 18px;background:var(--surface);border-radius:0 8px 8px 0;color:var(--muted);margin-top:17px}
+footer{padding:26px 0;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.hero{padding:50px 0 34px}.grid,.workflow,.methods{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr}.metric strong{font-size:1.6rem}}
+@media(max-width:480px){.grid,.workflow,.methods{grid-template-columns:1fr}.wrap{width:calc(100% - 28px)}section{padding:34px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Rutwik Satish</div><nav aria-label="Project navigation"><a href="#workflow">Workflow</a><a href="#methods">Methods</a><a href="#validation">Validation scope</a></nav></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="kicker">Material planning · Procurement analytics · Decision support</div>
+<h1>MRP Planning Intelligence</h1>
+<p class="lead">An interactive planning prototype that transforms historical material consumption into demand forecasts, inventory projections, lot-sizing comparisons and buyer-ready planned order schedules.</p>
+<a class="button" href="https://mrp-planning-intelligence.streamlit.app/" target="_blank" rel="noopener noreferrer">Launch live application</a>
+<div class="metrics">
+<div class="metric"><strong>6</strong><span>Lot-sizing algorithms</span></div>
+<div class="metric"><strong>3</strong><span>Forecasting methods</span></div>
+<div class="metric"><strong>4–24</strong><span>Configurable forecast periods</span></div>
+</div>
+</div></div>
+<section><div class="wrap"><h2>The planning problem</h2>
+<p>Manufacturers must maintain material availability while balancing the cost of placing orders against the cost of carrying inventory. Demand variability, supplier lead times, incoming receipts and minimum order quantities make purchasing decisions more complex than simply ordering the forecast quantity.</p>
+<div class="grid"><div class="panel"><h3>Planning objective</h3><p>Translate demand into time-phased material requirements, evaluate ordering alternatives and make inventory exposure visible.</p></div><div class="panel"><h3>Target users</h3><p>Material planners, buyers, procurement analysts and supply chain teams evaluating replenishment decisions.</p></div></div>
+</div></section>
+<section id="workflow"><div class="wrap"><h2>From demand data to order recommendations</h2>
+<div class="workflow">
+<div class="step"><h3>Demand intelligence</h3><p>Upload historical usage data or use a sample dataset. Classify variability with the coefficient of variation and generate statistical forecasts.</p></div>
+<div class="step"><h3>Planning inputs</h3><p>Set lead time, starting inventory, scheduled receipts, ordering cost, holding rate and minimum order quantity.</p></div>
+<div class="step"><h3>Lot sizing</h3><p>Compare six algorithms by modeled ordering and holding costs, with projected receipts, net requirements and inventory.</p></div>
+<div class="step"><h3>Buyer handoff</h3><p>Display planned order releases, visualize material availability and export the MRP record or order schedule.</p></div>
+</div></div></section>
+<section id="methods"><div class="wrap"><h2>Six lot-sizing methods</h2>
+<div class="methods">
+<div class="method"><h3>Lot-for-Lot</h3><p>Replenishes net requirements as needed.</p></div>
+<div class="method"><h3>Economic Order Quantity</h3><p>Balances modeled ordering and holding costs.</p></div>
+<div class="method"><h3>Period Order Quantity</h3><p>Batches requirements across planning periods.</p></div>
+<div class="method"><h3>Part Period Balancing</h3><p>Balances holding costs with ordering costs.</p></div>
+<div class="method"><h3>Silver-Meal</h3><p>Evaluates average cost per covered period.</p></div>
+<div class="method"><h3>Wagner-Whitin</h3><p>Uses dynamic programming to compare replenishment schedules.</p></div>
+</div>
+</div></section>
+<section><div class="wrap"><h2>Planning outputs</h2><p>The prototype models the core fields of a time-phased MRP record and exports results for buyer review.</p>
+<div class="table-wrap"><table><thead><tr><th>Output</th><th>Decision supported</th></tr></thead><tbody>
+<tr><td>Gross requirements</td><td>Expected component demand by period</td></tr>
+<tr><td>Scheduled receipts</td><td>Incoming material already planned</td></tr>
+<tr><td>Projected available balance</td><td>Visibility into projected inventory exposure</td></tr>
+<tr><td>Net requirements</td><td>Remaining quantity needed to cover demand</td></tr>
+<tr><td>Planned order receipts</td><td>Recommended replenishment quantities</td></tr>
+<tr><td>Planned order releases</td><td>When orders should be initiated, subject to validation</td></tr>
+</tbody></table></div>
+<div class="note">Forecasting options: simple exponential smoothing, Holt linear trend and Holt-Winters (where sufficient seasonal history is available).</div>
+</div></section>
+<section id="validation"><div class="wrap"><h2>Validation scope and next steps</h2>
+<p>This is a standalone, single-component planning prototype, not a production ERP system. Cost savings are modeled scenario comparisons, not realized business results. Recommendations require review before purchasing decisions.</p>
+<div class="grid"><div class="panel"><h3>Validation priorities</h3><p>Reconcile holding-cost calculations with opening inventory; flag past-due order releases; test forecasts and lot-sizing outputs against known scenarios.</p></div><div class="panel"><h3>Future enhancements</h3><p>Multi-level BOM and MPS inputs, scheduled receipts across every period, supplier reliability data, safety stock and ERP integration.</p></div></div>
+</div></section>
+<section><div class="wrap"><h2>Tools and methods</h2>
+<div><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Plotly</span><span class="tag">Statsmodels</span><span class="tag">MRP</span><span class="tag">Demand forecasting</span><span class="tag">Inventory optimization</span></div>
+<p style="margin-top:18px">Methodology references: Hyndman &amp; Athanasopoulos, <em>Forecasting: Principles and Practice</em>; Jacobs et al., <em>Manufacturing Planning and Control</em>; Silver-Meal and Wagner-Whitin lot-sizing methods.</p>
+<a class="button" href="https://mrp-planning-intelligence.streamlit.app/" target="_blank" rel="noopener noreferrer">Explore the planning tool</a>
+</div></section>
+</main>
+<footer><div class="wrap">Rutwik Satish · M.S. Engineering Management · Graduate Certificate in Supply Chain Engineering Management, Northeastern University</div></footer>
+</body>
+</html>
